@@ -93,6 +93,17 @@ replace_once(action_path,
 tests = test_path.read_text(encoding="utf-8")
 tests = tests.replace('assertEquals("char_j", focused)', 'assertEquals("char_g", focused)')
 tests = tests.replace('assertEquals("char_j", focused)', 'assertEquals("char_g", focused)')
+# The layout intentionally places dot immediately before 123 after the v0.5.0 swap.
+# English keys are 1.55 units wide; Turkish keys are 1.5 units wide.
+replace_test = '''            assertEquals(numeric.right, dot.left, 0.001f)
+            assertEquals(1.5f, numeric.width, 0.001f)
+            assertEquals(1.5f, dot.width, 0.001f)'''
+replace_test_with = '''            assertEquals(dot.right, numeric.left, 0.001f)
+            val expectedWidth = if (language == Language.TURKISH) 1.5f else 1.55f
+            assertEquals(expectedWidth, numeric.width, 0.001f)
+            assertEquals(expectedWidth, dot.width, 0.001f)'''
+assert tests.count(replace_test) == 1, "numeric/dot adjacency assertion not found"
+tests = tests.replace(replace_test, replace_test_with)
 old = '''    @Test fun shortDotTypesAndLongDotOpensSymbols() {
         tap("char_.")
         assertEquals(Layer.LETTERS, controller.layer)
