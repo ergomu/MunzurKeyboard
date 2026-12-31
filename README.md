@@ -4,21 +4,21 @@ Android TV için D-pad odaklı kompakt Türkçe Q / English Q klavye.
 
 ## APK sürümleri
 
-APK dosyaları GitHub Actions artefaktı olarak ve sürüm bazlı GitHub Releases bölümünde listelenir. APK'ları normal kaynak geçmişine eklemek yerine Releases altında tutuyoruz.
+APK dosyaları GitHub Actions artefaktı ve GitHub Releases altında sürüm bazında listelenir. Kaynak deposuna derlenmiş APK eklenmez.
 
 | Sürüm | versionCode | Durum | APK |
 |---|---:|---|---|
-| [v0.5.0](https://github.com/ergomu/MunzurKeyboard/releases/tag/v0.5.0) | 5 | Güncel test sürümü | [MunzurKeyboard-v0.5.0-debug.apk](https://github.com/ergomu/MunzurKeyboard/releases/download/v0.5.0/MunzurKeyboard-v0.5.0-debug.apk) |
+| [v0.5.1](https://github.com/ergomu/MunzurKeyboard/releases/tag/v0.5.1) | 6 | Güncel regresyon düzeltmesi | [MunzurKeyboard-v0.5.1-debug.apk](https://github.com/ergomu/MunzurKeyboard/releases/download/v0.5.1/MunzurKeyboard-v0.5.1-debug.apk) |
+| [v0.5.0](https://github.com/ergomu/MunzurKeyboard/releases/tag/v0.5.0) | 5 | Önceki test sürümü | [MunzurKeyboard-v0.5.0-debug.apk](https://github.com/ergomu/MunzurKeyboard/releases/download/v0.5.0/MunzurKeyboard-v0.5.0-debug.apk) |
 
-## v0.5.0 değişiklikleri
+## v0.5.1 düzeltmeleri
 
-- İngilizce Space tuşu X tuşunun sol hizasından N tuşunun sağ hizasına uzatıldı.
-- Alt sıradaki yatay tuş dağılımı yeniden düzenlendi.
-- 123 ve nokta tuşlarının konumları değiştirildi.
-- Noktaya uzun basış harf katmanını açar ve odağı ABC tuşuna taşır.
-- Panelin yatay genişliği 560 dp'den 520 dp'ye düşürüldü; tuş yüksekliği 42 dp olarak korundu.
-- D-pad gezinmesi ve geometri testleri derleme öncesinde çalıştırılır.
+- Noktaya uzun basış Semboller katmanını açar ve odağı ABC tuşuna taşır; 123 tuşuna düşmez.
+- Ara eyleminde, editör yalnızca "Ara" etiketi verip actionId/imeOptions sağlamadığında SEARCH eylemi gönderilir; satır sonu eklenmez.
+- Klavye ilk açılışında ve pano seçim yapılmadan kapatıldığında odak G harfine döner.
+- v0.5.0 yatay klavye düzeni ve 520 dp panel genişliği korunur.
+- Otomatik testler, D-pad erişilebilirliği, katman geçişi, odak ve tuş geometrisini doğrular.
 
 ## Build
 
-GitHub Actions içindeki Munzur Keyboard APK iş akışı, testDebugUnitTest ve assembleDebug görevlerini çalıştırır. Başarılı derlemede tek APK sürüm artefaktı oluşturulur ve v0.5.0 GitHub Release'e eklenir.
+GitHub Actions içindeki Munzur Keyboard APK iş akışı, testDebugUnitTest ve assembleDebug görevlerini çalıştırır. Başarılı derlemede tek APK artefaktı oluşturulur ve v0.5.1 GitHub Release'e eklenir.
