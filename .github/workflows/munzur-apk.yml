@@ -3,9 +3,6 @@ name: Munzur Keyboard APK
 on:
   push:
     branches: [main]
-    paths:
-      - 'MunzurKeyboard_V4_Layout_Duzenlemesi.zip'
-      - '.github/workflows/munzur-apk.yml'
   workflow_dispatch:
 
 permissions:
