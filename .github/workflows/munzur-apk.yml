@@ -32,6 +32,9 @@ jobs:
           unzip -q MunzurKeyboard_V4_Layout_Duzenlemesi.zip -d source
           test -f source/MunzurKeyboard/app/build.gradle.kts
 
+      - name: Apply verified layout and D-pad fixes
+        run: python3 patches/apply_layout_fixes.py
+
       - name: Run tests and build APK
         working-directory: source/MunzurKeyboard
         run: gradle --no-daemon testDebugUnitTest assembleDebug
