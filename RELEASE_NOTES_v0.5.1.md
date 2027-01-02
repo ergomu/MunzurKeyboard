@@ -3,7 +3,7 @@
 ## Android TV için regresyon düzeltmesi
 
 - Nokta tuşuna uzun basıldığında Semboller katmanı açılır ve odak ABC katman tuşuna taşınır.
-- Editör yalnızca “Ara” etiketini sağlıyor, kullanılabilir bir actionId veya IME action sağlamıyorsa SEARCH eylemi gönderilir; satır sonı eklenmez.
+- Editör yalnızca “Ara” etiketini sağlıyor, kullanılabilir bir actionId veya IME action sağlamıyorsa SEARCH eylemi gönderilir; satır sonu eklenmez.
 - Klavye ilk açıldığında ve pano seçimi yapılmadan kapatıldığında başlangıç odağı G tuşuna döner.
 - v0.5.0 yatay klavye geometrisi ve 520 dp panel genişliği korunur.
 - `testDebugUnitTest` ve `assembleDebug` adımları başarılı tamamlanmıştır.
